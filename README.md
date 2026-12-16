@@ -8,8 +8,6 @@ FC2 刮削插件：fc2-scraper-plugin.zip（支持 FC2-PPV-xxxxxx 识别与多�
 导入与卸载
 打开客户端 「影视墙」 → 点击右上角 「扩展插件」。
 选择本地的 .zip（或 .json）插件包导入即可启用。
-<img width="1335" height="282" alt="image" src="https://github.com/user-attachments/assets/d8dd1570-7079-4a69-b341-1f7658e44500" />
-
 卸载插件时会弹出二次确认；卸载后已刮削的影库与剧照会保留，仅隐藏对应入口与停用后台刮削任务。
 2. 网络请求策略（本地直连优先 + Workers 备用）
 
