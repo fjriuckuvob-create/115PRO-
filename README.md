@@ -3,6 +3,8 @@
 为保持 115PRO 主客户端精简，成人影视与 FC2 刮削能力以**独立扩展插件**形式提供，按需导入即可在影视墙中启用。
 
 <p align="center">
+  <img width="749" height="262" alt="image" src="https://github.com/user-attachments/assets/ff2e1eba-5b75-4ed4-acaf-cc1d9e497721" />
+
   <img width="540" height="363" alt="扩展插件弹窗" src="https://github.com/user-attachments/assets/220df540-0754-4911-9e6d-966e7c95da31" />
 </p>
 
