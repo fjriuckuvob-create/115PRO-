@@ -51,6 +51,7 @@
 <img width="1918" height="854" alt="步骤4：部署完成" src="https://github.com/user-attachments/assets/1002e6e2-3ea4-4b87-9a67-27932fe83fac" />
 
 <img width="550" height="384" alt="步骤5：填入客户端 Workers 加速地址" src="https://github.com/user-attachments/assets/662fa55e-a06c-4743-9735-c848b6e2f6c8" />
+<img width="540" height="368" alt="image" src="https://github.com/user-attachments/assets/bfaad53c-12dd-46d9-802e-f0a6435e66ac" />
 
 ---
 
