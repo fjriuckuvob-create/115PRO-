@@ -1,0 +1,112 @@
+// 完整路由映射表：前缀 -> 目标上游域名
+const ROUTES = {
+  // 常用站源 & TMDB
+  '/airav': 'https://www.airav.wiki',
+  '/avsox': 'https://avsox.click',
+  '/javbus': 'https://www.javbus.com',
+  '/javdb': 'https://javdb.com',
+  '/jav321': 'https://www.jav321.com',
+  '/prestige': 'https://www.prestige-av.com',
+  '/fc2': 'https://xn--grrk8es6eelga.f04.mp23.top',
+  '/myavimg': 'https://myavimg.top',
+  '/fc2img': 'https://contents-thumbnail2.fc2.com',
+  '/tmdb': 'https://api.themoviedb.org',
+  '/tmdbimg': 'https://image.tmdb.org',
+
+  // 扩展站源（有码 / 素人 / FC2 / 无码 / 国产 / 欧美 / 里番）
+  '/dmm': 'https://www.dmm.co.jp',
+  '/mgstage': 'https://www.mgstage.com',
+  '/fc2ppvdb': 'https://fc2ppvdb.com',
+  '/freejavbt': 'https://freejavbt.com',
+  '/1pondo': 'https://www.1pondo.tv',
+  '/caribbeancom': 'https://www.caribbeancom.com',
+  '/10musume': 'https://www.10musume.com',
+  '/pacopacomama': 'https://www.pacopacomama.com',
+  '/muramura': 'https://www.muramura.tv',
+  '/h4610': 'https://www.h4610.com',
+  '/c0930': 'https://www.c0930.com',
+  '/h0930': 'https://www.h0930.com',
+  '/heyzo': 'https://www.heyzo.com',
+  '/iqqtv': 'https://iqq5.xyz',
+  '/theporndb': 'https://api.theporndb.net',
+  '/getchu': 'https://www.getchu.com'
+};
+
+export default {
+  async fetch(request) {
+    const url = new URL(request.url);
+    const pathname = url.pathname;
+
+    if (request.method === 'OPTIONS') {
+      return new Response(null, {
+        status: 204,
+        headers: {
+          'Access-Control-Allow-Origin': '*',
+          'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, HEAD, OPTIONS',
+          'Access-Control-Allow-Headers': '*',
+          'Access-Control-Max-Age': '86400'
+        }
+      });
+    }
+
+    let matchedPrefix = null;
+    let targetOrigin = null;
+
+    for (const [prefix, origin] of Object.entries(ROUTES)) {
+      if (pathname === prefix || pathname.startsWith(prefix + '/')) {
+        matchedPrefix = prefix;
+        targetOrigin = origin;
+        break;
+      }
+    }
+
+    if (!matchedPrefix) {
+      return new Response('Proxy Ready. Invalid route prefix.', { status: 404 });
+    }
+
+    const subPath = pathname.slice(matchedPrefix.length) || '/';
+    const targetUrl = new URL(subPath + url.search, targetOrigin);
+
+    const headers = new Headers(request.headers);
+    headers.set('Host', targetUrl.host);
+    headers.set('Referer', targetOrigin + '/');
+    headers.set('Origin', targetOrigin);
+
+    headers.delete('cf-connecting-ip');
+    headers.delete('cf-ipcountry');
+    headers.delete('cf-ray');
+    headers.delete('cf-visitor');
+    headers.delete('x-forwarded-for');
+    headers.delete('x-real-ip');
+
+    if (!headers.has('User-Agent')) {
+      headers.set(
+        'User-Agent',
+        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+      );
+    }
+
+    const proxyRequest = new Request(targetUrl.toString(), {
+      method: request.method,
+      headers: headers,
+      body: ['GET', 'HEAD'].includes(request.method) ? null : request.body,
+      redirect: 'follow'
+    });
+
+    try {
+      const response = await fetch(proxyRequest);
+      const resHeaders = new Headers(response.headers);
+      resHeaders.set('Access-Control-Allow-Origin', '*');
+      resHeaders.delete('Content-Security-Policy');
+      resHeaders.delete('X-Frame-Options');
+
+      return new Response(response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers: resHeaders
+      });
+    } catch (err) {
+      return new Response(`Upstream Error: ${err.message}`, { status: 502 });
+    }
+  }
+};
