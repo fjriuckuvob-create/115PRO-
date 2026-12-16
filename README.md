@@ -23,10 +23,10 @@ TMDB：优先直连 插件提供的接口，超时或连接失败时自动回退
 将下方完整代码粘贴到 Worker 编辑器中，点击 Deploy 部署。
 复制分配到的 Worker 域名（例如 https://your-worker.workers.dev），填入客户端「影视墙 → 扩展插件」的 Workers 加速地址即可。
 
+<img width="1337" height="278" alt="image" src="https://github.com/user-attachments/assets/e10882e2-746f-49fb-a161-b04a6d3f9986" />
 <img width="1592" height="154" alt="image" src="https://github.com/user-attachments/assets/f88122aa-841c-492f-974a-1871333c0fff" />
 <img width="1888" height="751" alt="image" src="https://github.com/user-attachments/assets/32d767af-7776-43d0-9931-e13fbf13f632" />
 <img width="1918" height="854" alt="image" src="https://github.com/user-attachments/assets/1002e6e2-3ea4-4b87-9a67-27932fe83fac" />
 <img width="550" height="384" alt="image" src="https://github.com/user-attachments/assets/662fa55e-a06c-4743-9735-c848b6e2f6c8" />
-![Uploading image.png…]()
-![Uploading image.png…]()
+
 
