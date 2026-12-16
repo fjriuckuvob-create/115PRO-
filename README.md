@@ -5,7 +5,8 @@
 <p align="center">
   <img width="749" height="262" alt="image" src="https://github.com/user-attachments/assets/ff2e1eba-5b75-4ed4-acaf-cc1d9e497721" />
 
-  <img width="540" height="363" alt="扩展插件弹窗" src="https://github.com/user-attachments/assets/220df540-0754-4911-9e6d-966e7c95da31" />
+  <img width="542" height="261" alt="image" src="https://github.com/user-attachments/assets/c5cccdc6-d3ad-46f7-9911-d68592c3d242" />
+
   <img width="1580" height="1030" alt="image" src="https://github.com/user-attachments/assets/5094460a-3ca9-4169-bd06-163ac4e85341" />
   <img width="1562" height="1020" alt="image" src="https://github.com/user-attachments/assets/18fe380d-9bc5-4b2a-8dd2-e72f7a0c466a" />
 
